@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useDashboard } from '@/context/DashboardContext';
 import { projectService, clientService, paymentService } from '@/lib/supabase';
 import { motion, AnimatePresence } from 'framer-motion';
+import { formatCurrency } from '@/lib/currency';
 import { 
   Video, Users, DollarSign, Calendar as CalendarIcon, Clock, 
   Trash2, Edit3, X, Check, FileText, ChevronRight, Filter, AlertCircle 
@@ -196,7 +197,7 @@ export default function ProjectsPage() {
                       </div>
 
                       <div className="flex items-center justify-between mt-4 border-t border-white/5 pt-2.5 text-[10px] font-bold text-slate-400">
-                        <span className="text-white">${Number(project.price).toLocaleString()}</span>
+                        <span className="text-white">{formatCurrency(project.price)}</span>
                         <span className="text-slate-500 flex items-center gap-1 font-semibold">
                           <CalendarIcon className="h-3.5 w-3.5 shrink-0" />
                           Due: {project.due_date}
@@ -289,7 +290,7 @@ export default function ProjectsPage() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Price ($)</label>
+                        <label className="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Price (PKR)</label>
                         <input
                           type="number"
                           required
@@ -379,7 +380,7 @@ export default function ProjectsPage() {
                         <p className="text-[10px] text-slate-500 uppercase tracking-wider">Project Value</p>
                         <p className="text-white text-base font-black mt-1.5 flex items-center">
                           <DollarSign className="h-4 w-4 text-slate-500" />
-                          {Number(selectedProject.price).toLocaleString()}
+                          {formatCurrency(selectedProject.price)}
                         </p>
                       </div>
 

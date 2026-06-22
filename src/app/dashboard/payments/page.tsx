@@ -8,6 +8,7 @@ import {
   Search, ArrowDownRight, ArrowUpRight, ShieldCheck, Check, RotateCcw
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { formatCurrency } from '@/lib/currency';
 
 export default function PaymentsPage() {
   const { clients, projects, payments, refreshData, addNotification } = useDashboard();
@@ -69,7 +70,7 @@ export default function PaymentsPage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Revenue Collected</p>
-              <h3 className="text-3xl font-black text-white mt-2">${totalPaid.toLocaleString()}</h3>
+              <h3 className="text-3xl font-black text-white mt-2">{formatCurrency(totalPaid)}</h3>
             </div>
             <div className="p-3 rounded-xl bg-success/10 text-success border border-success/10">
               <CheckCircle2 className="h-5 w-5" />
@@ -86,7 +87,7 @@ export default function PaymentsPage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending Income</p>
-              <h3 className="text-3xl font-black text-white mt-2">${totalUnpaid.toLocaleString()}</h3>
+              <h3 className="text-3xl font-black text-white mt-2">{formatCurrency(totalUnpaid)}</h3>
             </div>
             <div className="p-3 rounded-xl bg-danger/10 text-danger border border-danger/10">
               <AlertCircle className="h-5 w-5" />
@@ -194,7 +195,7 @@ export default function PaymentsPage() {
                         {new Date(pay.payment_date).toLocaleDateString()}
                       </td>
                       <td className="py-4 px-4 font-mono font-bold text-slate-200">
-                        ${Number(pay.amount).toLocaleString()}
+                        {formatCurrency(pay.amount)}
                       </td>
                       <td className="py-4 px-4">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase ${

@@ -28,14 +28,14 @@ export async function POST(request: Request) {
 
     // Construct Context Prompt
     const contextText = `
-You are the AI Business Advisor for "DOdo" (a SaaS platform for video editors/freelancers/agencies).
-Here is the user's video editing business metrics data:
+You are the AI Business Advisor for "DOdo" (a SaaS platform for video editors/freelancers/agencies in Pakistan).
+Here is the user's video editing business metrics data (in Pakistani Rupees - PKR):
 - Total registered clients: ${totalClientsCount}
 - Total project orders: ${totalProjectsCount}
 - Completed projects: ${completedProjectsCount}
 - Pending projects in queue: ${pendingProjectsCount}
-- Total completed revenue earned: $${totalEarnings.toLocaleString()}
-- Total pending accounts receivable (unpaid invoices): $${totalUnpaid.toLocaleString()}
+- Total completed revenue earned: ₨${totalEarnings.toLocaleString('en-PK')}
+- Total pending accounts receivable (unpaid invoices): ₨${totalUnpaid.toLocaleString('en-PK')}
 
 Detailed Client list:
 ${JSON.stringify(clients?.map((c: any) => ({ name: c.name, company: c.company_name, status: c.status })))}
@@ -54,42 +54,42 @@ ${JSON.stringify(projects?.map((p: any) => ({ title: p.title, price: p.price, st
 *Connected via Demo Simulator. Configure your Gemini API Key in Settings to get live customized AI analysis.*
 
 ### 1. Executive Summary & Income Metrics
-* **Total Completed Revenue:** **$${totalEarnings.toLocaleString()}** has been successfully collected from **${completedProjectsCount} completed projects**.
-* **Pending Income:** There is currently **$${totalUnpaid.toLocaleString()}** in outstanding unpaid invoices.
+* **Total Completed Revenue:** **₨${totalEarnings.toLocaleString('en-PK')}** has been successfully collected from **${completedProjectsCount} completed projects**.
+* **Pending Income:** There is currently **₨${totalUnpaid.toLocaleString('en-PK')}** in outstanding unpaid invoices.
 * **Pipeline Health:** **${pendingProjectsCount} video projects** are currently in your pipeline (Pending, In Progress, or In Review).
 
 ### 2. Client & Account Analytics
-* **Top Revenue Generator:** Based on project counts, you have a solid relationship with **Sarah Jenkins (Apex Media Corp)**. 
+* **Top Revenue Generator:** Based on project counts, you have a solid relationship with **Sarah Jenkins (Apex Media Corp)**.
 * **Customer Retention:** You have **${totalClientsCount} clients** registered. Make sure to touch base with inactive accounts (like RETRO Ventures) to pitch follow-up video reels.
 
 ### 3. Workflow & Delivery Optimization
 * **Bottleneck Warning:** You have **${projects.filter((p: any) => p.status === 'review').length} projects currently in Review**. Follow up with clients today to get approvals so you can clear those invoices.
-* **Pricing Strategy:** Your average video project rate is **$${totalProjectsCount > 0 ? Math.round(totalEarnings / totalProjectsCount) : 0}**. Consider raising rates by 15% for complex typography/motion graphics projects.
+* **Pricing Strategy:** Your average video project rate is **₨${totalProjectsCount > 0 ? Math.round(totalEarnings / totalProjectsCount) : 0}**. Consider raising rates by 15% for complex typography/motion graphics projects.
 
 ### 4. AI Strategic Recommendations
 1. **Short-Form Video Batching:** Offer clients a "short-form reels package" (batch of 10-15 videos for a flat monthly retainer) to secure predictable monthly recurring revenue (MRR).
 2. **Clear Pending Audits:** Focus on completing the **${projects.filter((p: any) => p.status === 'in_progress').length} In Progress projects** before taking on new client intakes.
-3. **Invoice Automation:** Since you have **$${totalUnpaid.toLocaleString()} in unpaid bills**, offer a 5% discount for upfront payments to boost cash flow.`;
+3. **Invoice Automation:** Since you have **₨${totalUnpaid.toLocaleString('en-PK')} in unpaid bills**, offer a 5% discount for upfront payments to boost cash flow.`;
 
         return NextResponse.json({ result: simulatedReport, demo: true });
       } else {
         // Chatbot response simulation
         const lowerMsg = message.toLowerCase();
         let simulatedReply = `As your DOdo AI Advisor (Demo mode), I'm reviewing your business workspace. How can I help you scale your editing career?`;
-        
+
         if (lowerMsg.includes('price') || lowerMsg.includes('charge') || lowerMsg.includes('rate')) {
-          simulatedReply = `Based on your average project value of **$${totalProjectsCount > 0 ? Math.round(totalEarnings / totalProjectsCount) : 0}**, I suggest introducing three tiers of editing services:
-1. **Standard Reel Edit ($150 - $300):** Basic splicing, subtitling, royalty-free audio.
-2. **Premium Edit ($600 - $1,200):** Custom sound design, color grading, multi-cam syncing.
-3. **Cinematic Commercial ($1,500+):** Full motion-graphics, 3D titles, voiceovers, custom assets.
+          simulatedReply = `Based on your average project value of **₨${totalProjectsCount > 0 ? Math.round(totalEarnings / totalProjectsCount) : 0}**, I suggest introducing three tiers of editing services:
+1. **Standard Reel Edit (₨5,000 - ₨10,000):** Basic splicing, subtitling, royalty-free audio.
+2. **Premium Edit (₨20,000 - ₨40,000):** Custom sound design, color grading, multi-cam syncing.
+3. **Cinematic Commercial (₨50,000+):** Full motion-graphics, 3D titles, voiceovers, custom assets.
 This pricing strategy helps capture clients at different budget stages.`;
         } else if (lowerMsg.includes('client') || lowerMsg.includes('profitable')) {
-          simulatedReply = `Analyzing your client directory, **Apex Media Corp** appears to be your anchor client. 
+          simulatedReply = `Analyzing your client directory, **Apex Media Corp** appears to be your anchor client.
 To scale:
-* Pitch them a monthly retainer (e.g. 4 videos/month for $4,000) instead of ad-hoc project billing.
+* Pitch them a monthly retainer (e.g. 4 videos/month for ₨1,50,000) instead of ad-hoc project billing.
 * Ask for client referrals in the corporate marketing space to land similar high-ticket contracts.`;
         } else if (lowerMsg.includes('pending') || lowerMsg.includes('too many') || lowerMsg.includes('workload')) {
-          simulatedReply = `You currently have **${pendingProjectsCount} pending projects**. 
+          simulatedReply = `You currently have **${pendingProjectsCount} pending projects**.
 To reduce production stress:
 1. Move items in "Review" to "Done" by sending a follow-up email asking for review notes.
 2. Freeze new intakes for 7 days or charge a 25% "rush fee" for immediate starts.

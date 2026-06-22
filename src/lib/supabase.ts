@@ -193,6 +193,26 @@ export const authService = {
       }
       return { error: null };
     }
+  },
+
+  async resetPassword(email: string): Promise<{ error: Error | null }> {
+    if (hasSupabase && supabase) {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://dodo-studio-ten.vercel.app/reset-password'
+      });
+      return { error };
+    } else {
+      return { error: new Error('Password reset not available in demo mode') };
+    }
+  },
+
+  async updatePassword(newPassword: string): Promise<{ error: Error | null }> {
+    if (hasSupabase && supabase) {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      return { error };
+    } else {
+      return { error: new Error('Password update not available in demo mode') };
+    }
   }
 };
 
